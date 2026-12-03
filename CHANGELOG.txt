@@ -1,0 +1,10 @@
+CHANGELOG — REDWideGamutRGB / Log3G10 to Rec.709 (BT.1886) Film-Like 3D LUT Pack (-1.7 EV)
+Date: 2026-12-03
+Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) rendered via Film-Simulation v3.0.0-mod1 (0.1.0+libraw.202611+vram1).
+
+v1.0.0 (2026-12-03):
+- Initial release of 29 physical film-emulation 3D LUTs in Adobe .cube format (58 files total: both 65x65x65 and 33x33x33 lattice resolutions).
+- Input: RED IPP2 REDWideGamutRGB + Log3G10 (Rev C).
+- Output: Rec.709 primaries with pure Gamma 2.4 (BT.1886).
+- Built-in linear exposure compensation: -1.7 EV (designed for ETTR shooting at +1.7 EV in-camera; 18% gray card at +1.7 EV = Log3G10 0.442306243 maps accurately back to each stock's 0 EV middle-gray reference).
+- Verified 1,042,173 shared lattice points between 33^3 and 65^3 editions with exact match, monotonic neutral ramps, and cross-checked against official RED IPP2 v1.13 transforms.
