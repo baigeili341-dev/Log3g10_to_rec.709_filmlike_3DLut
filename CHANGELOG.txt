@@ -1,6 +1,19 @@
 CHANGELOG — REDWideGamutRGB / Log3G10 to Rec.709 (BT.1886) Film-Like 3D LUT Pack (-1.7 EV)
-Date: 2026-12-03
-Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) rendered via Film-Simulation v3.0.0-mod1 (0.1.0+libraw.202611+vram1).
+Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) rendered via SpektraLab V2 (spektrafilm-native 0.1.0, Nov 19 2026) / Film-Simulation v3.0.0-mod1.
+
+v5.2 (2026-12-05):
+- Upgraded all 29 LUTs (58 .cube files: 65x65x65 & 33x33x33, 29 unique SHA-256 hashes) to SpektraLab V2 single-stage scene-linear physical rendering with physical glare and DIR couplers enabled.
+- Adopted the V2 calibrated print pipeline and curated paper pairings (matching Nikon_filmlike_looks v5.1):
+  - Added Kodak Portra 160NC, Portra 160VC SE, Portra 400NC, Portra 400VC SE (replacing the 4 Kodak 2393 duplicate cinema variants).
+  - Kodak Portra 400 -> Minilab 65^3 calibrated pipeline; remaining color negatives -> Negative Hue + Oklab gamut compression.
+  - Curated paper pairings: Ektar 100 -> Endura Premier (EP); Gold 200 & Ultramax 400 -> Ektacolor Edge (EE); CineStill 800T, Portra 160VC & Portra 400VC -> Supra Endura (SE, making all 29 stocks distinct).
+- Calibrated film-print display finish verified directly on real 16-bit RED R3D (including +2.0-2.3 EV overexposed frames) and Nikon N-Log footage:
+  - Toe-only black-point compensation (Y threshold 0.00065, span 0.10, pow 2.6) removes elevated color-negative/B&W paper Dmin haze while leaving naturally deep stocks (Vision3 500T, Velvia 100, Provia 100F, Ektachrome 100) untouched.
+  - Midtone-anchored smooth highlight paper-white adaptation (gain 1.00 below u=0.28, rising smoothly to calibrated paper white 239.3/255 ~94% IRE with tanh highlight shoulder and upper-highlight chroma damping) eliminates v1's dim ~216 ceiling while keeping smooth highlight roll-off with 0.0000% high-channel clipping (>=0.995) even on +2.2-2.3 EV overexposed R3D footage.
+- Cross-system matched with N-log_to_Rec.709_FilmLike_3DLut v5.2:
+  - 18% gray anchor max channel delta across cameras, grid sizes, and interpolation modes: 8.85e-10.
+  - ColorChecker 24-patch mean dE00: RED 65^3 vs Nikon 65^3 = 0.1548 (max 1.7973); RED 65^3 vs Direct = 0.1782 (max 1.8039); RED 65^3 vs 33^3 = 0.4212 (max 2.8685).
+- Added real 16-bit R3D footage previews (All29-v5.2-R3D-1.jpg, Compare-v5.2-R3D-1.jpg, Compare-v5.2-R3D-3-raw-and-m0.5EV.jpg) in previews/.
 
 v1.0.0 (2026-12-03):
 - Initial release of 29 physical film-emulation 3D LUTs in Adobe .cube format (58 files total: both 65x65x65 and 33x33x33 lattice resolutions).

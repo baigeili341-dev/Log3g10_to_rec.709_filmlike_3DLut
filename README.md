@@ -1,26 +1,31 @@
-# REDWideGamutRGB / Log3G10 → Rec.709 物理胶片还原 3D LUT 合集（内建 `-1.7 EV`）
+# REDWideGamutRGB / Log3G10 → Rec.709 物理胶片还原 3D LUT 合集（v5.2 · 内建 `-1.7 EV`）
 
-> 本仓库提供 **29 款**电影级物理胶片还原 3D LUT（共 **58 个 `.cube` 文件**，每款同时包含 **`65×65×65`** 后期精调版与 **`33×33×33`** 监看版），专为 **RED R3D** 与 **尼康 Z 系列 R3D NE** 视频工作流打造。
+> 本仓库提供 **29 款**电影级物理胶片还原 3D LUT（共 **58 个 `.cube` 文件**，每款同时包含 **`65×65×65`** 后期精调版与 **`33×33×33`** 监看版，全部 29 款配方相互独立无重复），专为 **RED R3D** 与 **尼康 Z 系列 R3D NE** 视频工作流打造。
 >
-> 全部 LUT 均在真场景线性浮点空间（Scene-Linear ProPhoto RGB）中经 81 波长物理胶片与暗房相纸模拟引擎（[Film-Simulation v3.0.0-mod1](https://github.com/baigeili341-dev/Film-Simulation) / [spektrafilm](https://github.com/andreavolpato/spektrafilm)）逐格点渲染生成，完整保留 Log3G10 的高光宽容度与物理胶片 S 形肩部滚落。
+> **`v5.2` 重大升级**：全量升级至 **SpektraLab V2** 单级场景线性物理直算管线（开启物理眩光与 DIR 耦合器、引入 `Minilab 65³` / `Negative Hue` 校准相纸模型、新增 Portra `160NC / 160VC / 400NC / 400VC` 及精选暗房相纸配对），并基于实拍 16-bit R3D（含 `+2.0~+2.3 EV` 高曝光画面）与 Nikon N-Log 静帧完成校准：相纸白点由 v1 的 `~216` 温和提亮至 **`239.3 / 255`**，暗部去底灰但不压死黑位，实拍高曝光静帧 `0.0000%` 高光硬裁。
 >
-> 配套尼康相机机内直出自定义优化校准 `.NP3` 仓库请见：[Nikon_filmlike_looks](https://github.com/baigeili341-dev/Nikon_filmlike_looks)。
+> **系列配套仓库**：
+> - 尼康 N-Log `BT.2020 → Rec.709 (-1.7 EV)` 3D LUT（v5.2 双机精准匹配）：[N-log_to_Rec.709_FilmLike_3DLut](https://github.com/baigeili341-dev/N-log_to_Rec.709_FilmLike_3DLut)
+> - 尼康机内直出自定义优化校准 `.NP3`（v5.1 同源 29 配方）：[Nikon_filmlike_looks](https://github.com/baigeili341-dev/Nikon_filmlike_looks)
+> - Windows 物理胶片模拟引擎修改版：[Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)
 
-![Log3G10 灰阶响应曲线](previews/Log3G10-Gray-Response.png)
-![ColorChecker 24 色卡与渐变测试](previews/Log3G10-ColorChecker-and-Ramps.png)
+![R3D 实拍 29 款胶片模拟总览](previews/All29-v5.2-R3D-1.jpg)
+![R3D 实拍场景 1 对比（Official vs v1 vs v5.1 vs v5.2）](previews/Compare-v5.2-R3D-1.jpg)
+![R3D 实拍高曝光场景对比（原曝光 +2.2~2.3 EV 与 -0.5 EV 线性预调）](previews/Compare-v5.2-R3D-3-raw-and-m0.5EV.jpg)
 
 ---
 
-## 核心技术规格
+## 核心技术规格（v5.2 实测）
 
 | 参数项 | 规格说明 |
 |---|---|
 | **输入色彩空间** | `REDWideGamutRGB` + `Log3G10`（RED IPP2 Rev C 官方标准） |
 | **输出色彩空间** | `Rec.709` 原色 + 纯 `Gamma 2.4`（BT.1886 标准） |
 | **内建曝光补偿** | **`-1.7 EV`**（专供前期拍摄手动向右曝光 ETTR **`+1.7 EV`** 后一步拉回） |
-| **3D 网格精度** | **`65×65×65`**（274,625 格点，达芬奇 / PR / FCPX 后期精调）+ **`33×33×33`**（35,937 格点，外置监视器 / 尼康 ZR 机内监看；共享格点与 65³ 精确一致） |
-| **文件格式** | 标准 Adobe `.cube`（R 变化最快、G 次之、B 最慢，输入域 `0.0`—`1.0`） |
-| **覆盖胶片** | 25 款全部胶片配默认相纸 + 4 款 Kodak Vision3 × Kodak 2393 拷贝片变体（共 29 款） |
+| **3D 网格精度** | **`65×65×65`**（274,625 格点，达芬奇 / PR / FCPX 后期精调）+ **`33×33×33`**（35,937 格点，外置监视器 / 尼康 ZR 机内监看；全部偶数索引共享格点与 65³ 逐值一致） |
+| **影调定标** | `0 EV` 18% 灰锚定在 **`121.04—124.72 / 255`**（精准对齐官方基准）；相纸白点校准至 **`239.34 / 255`**（~94% IRE，`tanh` 柔和肩部 + 高光色度保护）；趾部底灰清理不压死深黑胶片 |
+| **跨系统一致性** | 与同系列 `N-Log (-1.7 EV)` v5.2 LUT 同款对拍：18% 灰卡最大通道差 **`8.85×10⁻¹⁰`**，24 色卡四面体 `RED 65³ vs Nikon 65³` 平均色差 **$\Delta E_{00} = 0.1548$**；`RED 65³` 对物理直渲染平均 **$\Delta E_{00} = 0.1782$** |
+| **覆盖胶片** | 29 款全独立 SpektraLab V2 配方（6 款电影卷 / 15 款经典彩负含 Portra NC & VC / 4 款反转正片 / 4 款黑白负片），29 个唯一 SHA-256 |
 
 ---
 
@@ -30,11 +35,11 @@
 
 本套 LUT 直接将 **`-1.7 EV` 线性曝光补偿**精准融合进胶片物理显影前级：
 
-- **常规 0 EV 的 18% 灰卡**：场景线性 `0.18`，对应 `Log3G10 = 0.333333`（上图中左侧虚线，RED 官方 IPP2 0 EV 基准）。
-- **前期手动 `+1.7 EV` 拍摄的 18% 灰卡**：场景线性 `0.18 × 2^1.7 ≈ 0.584822`，精确对应 **`Log3G10 = 0.442306`**（上图中右侧虚线）。
-- **套用本套 `-1.7 EV` LUT 后**：`0.442306` 处的灰卡被精准拉回至每款胶片自身的标准 0 EV 中灰亮度（最大插值误差 < $2\times10^{-8}$），同时向上仍覆盖原场景中灰上方约 **+8.3 EV** 的高光宽容度，在物理胶片肩部平滑过渡，不生硬死白。
+- **常规 0 EV 的 18% 灰卡**：场景线性 `0.18`，对应 `Log3G10 = 0.333333`。
+- **前期手动 `+1.7 EV` 拍摄的 18% 灰卡**：场景线性 `0.18 × 2^1.7 ≈ 0.584822`，精确对应 **`Log3G10 = 0.442306`**。
+- **套用本套 `-1.7 EV` LUT 后**：`0.442306` 处的灰卡精准落回每款胶片自身的标准 0 EV 中灰亮度，同时向上仍保留约 **+8.3 EV** 的高光宽容度，即便实拍偏亮至 `+2.2~+2.3 EV` 依然顺滑滚降不死白。
 
-> **如果你有一段素材不是按 `+1.7 EV` 拍的（比如按正常 0 EV 拍的）**：只需在套用本 LUT **之前的节点**（在 Log3G10 线性域中）补加 **`+1.7 EV` 曝光**（或按实际过曝差值微调），即可同样精确匹配！
+> **非 `+1.7 EV` 素材用法**：若素材按正常 `0 EV` 拍摄，在 LUT **之前的节点**在线性域补加 `+1.7 EV`；若实拍偏亮至 `+2.2~+2.3 EV`，在 LUT 前轻微预调 `-0.5 EV` 即可精准还原最佳反差与色彩密度。
 
 ---
 
@@ -44,48 +49,48 @@
 .
 ├── 65x65x65/                # 29 个 65³ 高精度 .cube（达芬奇 / PR / FCPX / 剪映）
 ├── 33x33x33/                # 29 个 33³ 轻量化 .cube（监视器 / 机内监看）
-├── previews/                # Log3G10 灰阶曲线与 ColorChecker 验收图
+├── previews/                # v5.2 实拍 16-bit R3D 29 配方总览图与多版本对比图
 ├── SPEKTRAFILM_LICENSE.txt  # 上游胶片配置原始许可证（CC BY-SA 4.0）
-├── CHANGELOG.txt            # 衍生物变更记录
+├── CHANGELOG.txt            # 版本变更记录
 └── README.md
 ```
 
 ---
 
-## 全部 29 款 LUT 清单
+## 全部 29 款 LUT 清单（v5.2）
 
-所有文件名均采用 `<胶片名>_RWG_Log3G10_to_Rec709_m1.7EV_<65|33>.cube` 统一命名：
+所有文件名均采用 `<胶片基名>_RWG_Log3G10_to_Rec709_m1.7EV_<65|33>.cube` 统一命名：
 
-### 一、电影卷 · Kodak Vision3 / CineStill / Verita（10 款，配 Kodak 2383 / 2393 电影拷贝片）
+### 一、电影卷 · Kodak Vision3 / Verita / CineStill（6 款）
 
-| # | 文件基名 | 胶片 + 拷贝片 | +1.7 EV 中灰输出（BT.1886 R/G/B） | 风格特点 |
+| # | 文件基名 | 胶片 + 相纸 / 拷贝片 | +1.7 EV 中灰输出（BT.1886 R/G/B） | 风格特点 |
 |---:|---|---|---|---|
 | 1 | `Kodak_Vision3_50D_2383` | Vision3 50D + Kodak 2383 | 0.479 / 0.481 / 0.482 | 细腻低感日光电影卷配经典 2383 拷贝片 |
 | 2 | `Kodak_Vision3_200T_2383` | Vision3 200T + Kodak 2383 | 0.480 / 0.482 / 0.483 | 室内/夜景钨丝灯电影卷，清冷青蓝调 |
-| 3 | `Kodak_Vision3_250D_2383` | Vision3 250D + Kodak 2383 | 0.478 / 0.480 / 0.481 | 最百搭的日光电影主力卷，青橙影调均衡 |
-| 4 | `Kodak_Vision3_500T_2383` | Vision3 500T + Kodak 2383 | 0.479 / 0.480 / 0.481 | 经典高感夜景电影卷（注 1） |
-| 5 | `CineStill_800T` | CineStill 800T + Kodak 2383 | 0.479 / 0.480 / 0.481 | 钨丝灯电影卷（去光晕后同 500T 乳剂，注 1） |
-| 6 | `Kodak_Verita_200D` | Kodak Verita 200D + Kodak 2383 | 0.480 / 0.481 / 0.482 | 柔和通透的日光电影负片 |
-| 7 | `Kodak_Vision3_50D_2393` | Vision3 50D + Kodak 2393 | 0.458 / 0.462 / 0.463 | 2393 高反差深黑拷贝片版 |
-| 8 | `Kodak_Vision3_200T_2393` | Vision3 200T + Kodak 2393 | 0.459 / 0.462 / 0.464 | 更紧实的夜景暗部与影院反差 |
-| 9 | `Kodak_Vision3_250D_2393` | Vision3 250D + Kodak 2393 | 0.457 / 0.461 / 0.462 | 厚重浓郁的高反差院线日光风格 |
-| 10 | `Kodak_Vision3_500T_2393` | Vision3 500T + Kodak 2393 | 0.458 / 0.461 / 0.462 | 深沉黑位夜景电影风格 |
+| 3 | `Kodak_Vision3_250D_2383` | Vision3 250D + Kodak 2383 | 0.478 / 0.480 / 0.481 | 百搭日光电影主力卷，青橙影调均衡 |
+| 4 | `Kodak_Vision3_500T_2383` | Vision3 500T + Kodak 2383 | 0.479 / 0.480 / 0.481 | 经典高感夜景电影卷，暗部扎实、高光柔和 |
+| 5 | `Kodak_Verita_200D_2383` | Kodak Verita 200D + Kodak 2383 | 0.480 / 0.481 / 0.482 | 柔和通透的日光电影负片 |
+| 6 | `CineStill_800T_SupraEndura` | CineStill 800T + Kodak Supra Endura | 0.483 / 0.483 / 0.483 | 改配 Supra Endura 静态相纸，与 500T 2383 完全独立 |
 
-### 二、经典静态彩色负片（11 款，配 Portra Endura / Crystal Archive Type II 相纸）
+### 二、经典静态彩色负片（15 款，SpektraLab V2 校准管线 + 精选相纸）
 
 | # | 文件基名 | 胶片 + 相纸 | +1.7 EV 中灰输出（BT.1886 R/G/B） | 风格特点 |
 |---:|---|---|---|---|
-| 11 | `Kodak_Portra_160` | Kodak Portra 160 + Portra Endura | 0.484 / 0.483 / 0.483 | 柔和细腻低反差人像，干净通透肤色 |
-| 12 | `Kodak_Portra_400` | Kodak Portra 400 + Portra Endura | 0.483 / 0.482 / 0.482 | 全能自然暖调人像与旅拍 |
+| 7 | `Kodak_Portra_160` | Kodak Portra 160 + Portra Endura | 0.484 / 0.483 / 0.483 | 柔和细腻低反差人像，干净通透肤色 |
+| 8 | `Kodak_Portra_160NC` | Kodak Portra 160NC + Portra Endura | 0.484 / 0.483 / 0.483 | 自然清淡中性彩负，柔顺过渡 |
+| 9 | `Kodak_Portra_160VC_SupraEndura` | Kodak Portra 160VC + Supra Endura | 0.481 / 0.482 / 0.481 | 鲜艳增强版 Portra 160，色彩明快 |
+| 10 | `Kodak_Portra_400` | Kodak Portra 400 + Portra Endura（Minilab 65³） | 0.483 / 0.482 / 0.482 | 全能自然暖调人像与旅拍，V2 标定管线 |
+| 11 | `Kodak_Portra_400NC` | Kodak Portra 400NC + Portra Endura | 0.484 / 0.483 / 0.483 | 低饱和自然人像与婚礼纪实 |
+| 12 | `Kodak_Portra_400VC_SupraEndura` | Kodak Portra 400VC + Supra Endura | 0.482 / 0.482 / 0.482 | 浓郁明快的高反差 Portra 400 |
 | 13 | `Kodak_Portra_800` | Kodak Portra 800 + Portra Endura | 0.484 / 0.483 / 0.483 | 略饱和温暖，黄昏/室内人像出众 |
 | 14 | `Kodak_Portra_800_Push1` | Portra 800（Push +1）+ Portra Endura | 0.480 / 0.479 / 0.479 | 反差与色彩密度提升的迫冲质感 |
-| 15 | `Kodak_Portra_800_Push2` | Portra 800（Push +2）+ Portra Endura | 0.475 / 0.474 / 0.474 | 强烈反差与浓郁色彩的 +2 档迫冲 |
-| 16 | `Kodak_Gold_200` | Kodak Gold 200 + Portra Endura | 0.483 / 0.483 / 0.483 | 标志性阳光暖金调，日常/旅拍经典 |
-| 17 | `Kodak_Ultramax_400` | Kodak Ultramax 400 + Portra Endura | 0.484 / 0.483 / 0.483 | 明快活泼的经典消费级柯达卷 |
-| 18 | `Kodak_Ektar_100` | Kodak Ektar 100 + Portra Endura | 0.482 / 0.481 / 0.481 | 高饱和鲜明红黄，风光/建筑冲击力强 |
-| 19 | `Fuji_Pro_400H` | Fujifilm Pro 400H + Crystal Archive | 0.485 / 0.485 / 0.485 | 日系清透青绿高光与温和肤色 |
-| 20 | `Fuji_C200` | Fujifilm C200 + Crystal Archive | 0.482 / 0.483 / 0.482 | 经典富士民用卷，清新青绿与明朗色彩 |
-| 21 | `Fuji_X-Tra_400` | Fujifilm X-Tra 400 + Crystal Archive | 0.483 / 0.483 / 0.483 | 反差稍强的富士街头胶片感 |
+| 15 | `Kodak_Portra_800_Push2` | Portra 800（Push +2）+ Portra Endura | 0.476 / 0.474 / 0.474 | 强烈反差与浓郁色彩的 +2 档迫冲 |
+| 16 | `Kodak_Gold_200_EktacolorEdge` | Kodak Gold 200 + Ektacolor Edge | 0.485 / 0.484 / 0.484 | 标志性阳光暖金调，日常/旅拍经典 |
+| 17 | `Kodak_Ultramax_400_EktacolorEdge` | Kodak Ultramax 400 + Ektacolor Edge | 0.485 / 0.484 / 0.484 | 明快活泼的经典消费级柯达卷 |
+| 18 | `Kodak_Ektar_100_EnduraPremier` | Kodak Ektar 100 + Endura Premier | 0.476 / 0.475 / 0.474 | 高饱和鲜明红黄，风光/建筑冲击力强 |
+| 19 | `Fuji_Pro_400H` | Fujifilm Pro 400H + Crystal Archive Type II | 0.485 / 0.486 / 0.486 | 日系清透青绿高光与温和肤色 |
+| 20 | `Fuji_C200` | Fujifilm C200 + Crystal Archive Type II | 0.482 / 0.483 / 0.482 | 经典富士民用卷，清新青绿与明朗色彩 |
+| 21 | `Fuji_X-Tra_400` | Fujifilm X-Tra 400 + Crystal Archive Type II | 0.483 / 0.483 / 0.483 | 反差稍强的富士街头胶片感 |
 
 ### 三、彩色反转片 / 正片（4 款，正片直扫）
 
@@ -110,30 +115,18 @@
 ## 各软件与设备接入教程
 
 ### 1. DaVinci Resolve（达芬奇，推荐 `65×65×65`）
-1. 项目设置 → 色彩管理：**色彩科学** 选 `DaVinci YRGB`（非色彩管理直通模式），**时间线与输出色彩空间** 设为 `Rec.709 Gamma 2.4`，**3D LUT 插值** 务必设为 **四面体（Tetrahedral）**。
+1. 项目设置 → 色彩管理：**色彩科学**选 `DaVinci YRGB`，**时间线与输出色彩空间**设为 `Rec.709 Gamma 2.4`，**3D LUT 插值**设为 **四面体（Tetrahedral）**。
 2. 在 **Camera RAW（RED）** 面板确认解码色彩空间为 `REDWideGamutRGB`，Gamma 曲线为 `Log3G10`。
-3. 将 `65x65x65/` 放入达芬奇 LUT 目录并刷新，在调色节点链的**最后一个输出节点**套用对应 LUT。
-4. 在该 LUT **之前的节点**进行曝光/白平衡微调（例如某条镜头实际只过曝了 `+1.2 EV`，则在 LUT 前补 `+0.5 EV`）。
-
-> 若使用 `DaVinci YRGB Color Managed`，请关闭系统对该片段的自动 CST 还原，或确保本 LUT 节点实际接收到未经转换的 `REDWideGamutRGB / Log3G10`，避免发生两次 Rec.709 还原导致过曝/发灰。
+3. 将 `65x65x65/` 放入达芬奇 LUT 目录并刷新，在节点链**最后一个输出节点**套用对应 LUT；在 LUT **之前的节点**调整曝光与白平衡。
+4. **与尼康 N-Log 双机混剪**：R3D 轨道套本仓库同名 LUT，N-Log 轨道套 [N-log_to_Rec.709_FilmLike_3DLut](https://github.com/baigeili341-dev/N-log_to_Rec.709_FilmLike_3DLut) v5.2 同名 LUT，实测 24 色卡平均色差仅 **0.155 ΔE₀₀**。
 
 ### 2. Adobe Premiere Pro（推荐 `65×65×65`）
-1. 右键 R3D 素材 → 源设置（Source Settings），确认色彩空间为 `REDWideGamutRGB`、Gamma 为 `Log3G10`；在「修改 → 解释素材 → 色彩管理」中关闭自动 Rec.709 覆盖（或设为直通保留原始 Log 空间）。
-2. 在 Lumetri Color 的 **基本校正 → 输入 LUT**（或创意 LUT）加载 `65x65x65/` 中的 `.cube` 文件；序列色彩空间设为标准 `Rec.709`。
+1. 右键 R3D 素材 → 源设置（Source Settings），确认色彩空间为 `REDWideGamutRGB`、Gamma 为 `Log3G10`；在色彩管理中保持原始 Log 信号直通。
+2. 在 Lumetri Color 中加载 `65x65x65/` 的 `.cube` 文件，序列设为标准 `Rec.709`。
 
 ### 3. 外置监视器与尼康 ZR 机内监看（推荐 `33×33×33`）
-- **外置监视器**（Atomos / SmallHD / Portkeys 等）：将 `33x33x33/` 拷入监视器 SD/USB 导入；确保相机 HDMI 输出为干净的 `REDWideGamutRGB / Log3G10` 信号且关闭监视器自带 Log 转换，拍摄时按监视器画面正常曝光（此时机身实际已向右过曝 `+1.7 EV`）。
+- **外置监视器**（Atomos / SmallHD / Portkeys 等）：导入 `33x33x33/` `.cube`，关闭监视器自带 Log 转换，看着监看画面正常曝光即自动完成 `+1.7 EV` ETTR 拍摄。
 - **尼康 ZR 机内加载**：将 `33x33x33/` 中的 `.cube` 放入存储卡，进入自定义菜单 `g15`（`3D LUT → Import CUBE File`）导入即可监看。
-
----
-
-## 色彩科学说明与边界
-
-1. **完整转换链路**：`RWG/Log3G10` → RED Rev C 闭式解码至场景线性 RWG (D65) → Bradford D65→D50 色适应矩阵至场景线性 ProPhoto RGB (D50) → 线性 `-1.7 EV` 曝光补偿 → `filmlab-host.exe` 81 波长物理胶片+相纸模拟（关闭颗粒/光晕/眩光等空间算子，保留纯光学与化学色彩响应）→ Bradford D50→D65 至 Rec.709 原色 → 纯 `Gamma 2.4`（BT.1886）编码。
-2. **与 RED 官方 IPP2 交叉核验**：已对照 RED 官方 IPP2 v1.13（`NO_CONTRAST` / `MEDIUM_CONTRAST` × `R_2_Medium` / `R_3_Soft`）验证了主色方向、白点、`0.333333` vs `0.442306` 灰点关系及灰轴单调性。
-3. **两项物理特征提示**：
-   - **柔和相纸白点（$D_{\min}$）**：因为物理暗房相纸反射率上限在线性约 `0.70—0.73`（BT.1886 编码约 `0.85—0.88`），高光自然收束在温润的相纸白而非刺眼纯白 `1.0`；如需后期顶到 100 IRE，可在 LUT 后轻微拉高 Gain 即可。
-   - **注 1（CineStill 800T 与 Vision3 500T）**：物理上 CineStill 800T 是去除防光晕层的 Vision3 500T，在 3D LUT 无法包含空间红光晕的前提下二者色彩查找表一致，两文件均保留便于工程整理；在达芬奇中叠加 Halation 节点即可还原 CineStill 800T 标志性红光晕。
 
 ---
 
@@ -141,16 +134,16 @@
 
 本仓库 `.cube` 3D LUT 为基于以下开源项目与胶片配置数据生成的直接衍生物，遵循 **CC BY-SA 4.0** 协议发布（完整许可文本见 [SPEKTRAFILM_LICENSE.txt](SPEKTRAFILM_LICENSE.txt)）：
 
-- **原始胶片物理模型与 28 款实测配置**：**Andrea Volpato** — [andreavolpato/spektrafilm](https://github.com/andreavolpato/spektrafilm)（**CC BY-SA 4.0**）
+- **原始胶片物理模型与实测配置**：**Andrea Volpato** — [andreavolpato/spektrafilm](https://github.com/andreavolpato/spektrafilm)（**CC BY-SA 4.0**）
 - **原生渲染引擎与 Windows 移植上游**：[JamesQiu2005/SpektraLab](https://github.com/JamesQiu2005/SpektraLab)（GPL-3.0）→ [trouble123456/Film-Simulation](https://github.com/trouble123456/Film-Simulation)（GPL-3.0）→ [baigeili341-dev/Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)（GPL-3.0）
 
 ---
 
 ## English Summary
 
-**29 physical film-emulation 3D LUTs** (58 `.cube` files: both **`65×65×65`** grading and **`33×33×33`** monitoring lattices) mapping **`REDWideGamutRGB / Log3G10`** (RED R3D & Nikon R3D NE) directly to **`Rec.709 / BT.1886 (Gamma 2.4)`** with a **built-in `-1.7 EV` linear exposure offset** for ETTR (`+1.7 EV`) shooting:
+**v5.2 — 29 physical film-emulation 3D LUTs** (58 `.cube` files: **`65×65×65`** grading & **`33×33×33`** monitoring lattices, 29 unique SHA-256 hashes) mapping **`REDWideGamutRGB / Log3G10`** (RED R3D & Nikon R3D NE) directly to **`Rec.709 / BT.1886 (Gamma 2.4)`** with a **built-in `-1.7 EV` linear exposure offset** for ETTR (`+1.7 EV`) shooting:
 
-- Built by sampling all 274,625 `65³` lattice points through the 81-wavelength spectral film/paper engine [spektrafilm](https://github.com/andreavolpato/spektrafilm) / [Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation) in true scene-linear ProPhoto RGB (preserving full HDR highlight roll-off).
-- An 18% gray card overexposed by `+1.7 EV` in-camera (`Log3G10 = 0.442306`) maps back accurately to each stock's 0 EV reference gray point.
-- Includes 10 cinema stocks (Vision3 50D/200T/250D/500T × Kodak 2383 & 2393, CineStill 800T, Verita 200D), 11 classic still color negatives, 4 slide films, and 4 B&W stocks.
+- Upgraded to single-stage scene-linear **SpektraLab V2** rendering (physical glare & DIR couplers, Minilab 65³ for Portra 400, Negative Hue + curated papers, plus Portra 160NC/160VC/400NC/400VC and distinct `CineStill 800T SE`).
+- Calibrated on real 16-bit RED R3D (including `+2.0–2.3 EV` overexposed shots) and Nikon N-Log stills: 0 EV 18% gray anchored at `121.0–124.7 / 255`, paper white cleanly adapted to `239.3 / 255` (~94% IRE) with smooth `tanh` shoulder & toe-only Dmin BPC (`0.0000%` highlight clipping even on raw overexposed R3D footage).
+- Cross-system matched with [N-log_to_Rec.709_FilmLike_3DLut](https://github.com/baigeili341-dev/N-log_to_Rec.709_FilmLike_3DLut) v5.2: max 18% gray delta `8.85×10⁻¹⁰`, `65³` mean ColorChecker $\Delta E_{00} = 0.1548$ (RED `65³` vs direct render = `0.1782`).
 - Licensed under **CC BY-SA 4.0** (full attribution to Andrea Volpato / `andreavolpato/spektrafilm`, see [SPEKTRAFILM_LICENSE.txt](SPEKTRAFILM_LICENSE.txt)).
